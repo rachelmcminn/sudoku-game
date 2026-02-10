@@ -1,3 +1,13 @@
+
+# About this project
+I made this project because i love sudoku but i hate ads! so I wanted to make an ad-free sudoku app that's customizable and approachable.
+
+features: 3 difficulty levels, sudoku board generator
+
+
+STILL A WIP!! 
+
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
