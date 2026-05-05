@@ -2,6 +2,7 @@ import React from "react";
 import Cell from "./Cell";
 
 const Board = ({board, locked, isSolved, notes, onCellChange}) => {
+  // style borders for each cell
   const getCellStyle = (rowIndex, colIndex) => {
     const style = {};
     
@@ -11,7 +12,6 @@ const Board = ({board, locked, isSolved, notes, onCellChange}) => {
     if (rowIndex === 2 || rowIndex === 5) {
       style.borderBottom = '3px solid #282c34';
     }
-    
     return style;
   };
 

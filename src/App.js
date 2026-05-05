@@ -72,7 +72,7 @@ const generateSudokuBoard = (difficulty = 'easy') => {
   const solution = board.map(row => [...row]);
 
   const cellsToRemove = {
-    easy: 1,
+    easy: 29,
     medium: 41,
     hard: 52,
     expert: 61
@@ -320,29 +320,45 @@ function App() {
   return (
     <div className="App">
       <header className="App-header" onClick={handleReturnHome}>
-        <h1>yippee sudoku!</h1>
+        <h1 className="big-title">
+          <span className="yippee">
+            <span>y</span>
+            <span>i</span>
+            <span>p</span>
+            <span>p</span>
+            <span>e</span>
+            <span>e</span>
+          </span>
+          <span className="sudoku">
+            <span>s</span>
+            <span>u</span>
+            <span>d</span>
+            <span>o</span>
+            <span>k</span>
+            <span>u</span>
+          </span>
+        </h1>
       </header>
 
 
       {!gameStarted ? (
         // welcome screen
-        <div>
-          <h2> welcome to yippee sudoku! we've been waiting for you :D</h2>
-          <p> please select your difficulty level and then start the game!</p>
-            
-          <div className="difficulty-selection"> 
-            <label htmlFor="difficulty-select">Difficulty</label>
-            <select 
-              id="difficulty-select"
-              value={difficulty}
-              onChange={(e) => setDifficulty(e.target.value)}
-            >
-              <option value="easy">Easy</option>
-              <option value="medium">Medium</option>
-              <option value="hard">Hard</option>
-              <option value="expert">Expert</option>
-            </select>
-
+        <>
+          <div className="starting-form"> 
+            <div className='difficulty'>
+              <label htmlFor="difficulty-select">Difficulty</label>
+              <select 
+                id="difficulty-select"
+                value={difficulty}
+                onChange={(e) => setDifficulty(e.target.value)}
+              >
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+                <option value="expert">Expert</option>
+              </select>
+            </div>
+          
             <div className="home-buttons">
               {savedGame && (
                 <button onClick={handleContinueGame}>Continue Saved Game ({String(savedGame.difficulty)})</button>
@@ -350,53 +366,55 @@ function App() {
               <button onClick={handleStartGame} className="start-button">Start Game!</button>
             </div>
           </div>
+        
+        <div className="board-wrapper">
         </div>
+        </>
       ) : (
-        // game screen
-        <div>
-          <div className="game-info">
-             <div>difficulty: {difficulty}</div>
-             <div className="timer">time: {formatTime(timer)}</div>
-          </div>
+  // game screen
+  <>
+   
+      <div className="game-info">
+        <div>difficulty: {difficulty}</div>
+        <div className="timer">time: {formatTime(timer)}</div>
+      </div>
 
-          <div>
-            {message.text && (
-            <div className={`message ${message.type}`}>
-              {message.text}
-              {score !== null && (
-                <div className="score-display">
-                  final score: {score} points!!! woooohooo
-                </div>
-              )}
+      {message.text && (
+        <div className={`message ${message.type}`}>
+          {message.text}
+          {score !== null && (
+            <div className="score-display">
+              final score: {score} points!
             </div>
           )}
-
-          
-            </div>
-          <div className="board-div">
-            { board.length > 0 ? (
-              <Board 
-              board={board} 
-              locked={locked}
-              notes={notes}
-              onCellChange={handleCellChange}
-            />
-            ) : (
-              <p>Loading board...</p>
-            )}
-          </div>
-          <div className="stats-bar">
-            <button 
-            onClick={() => setNotesMode(!notesMode)}
-            className={notesMode ? 'notes-active' : ''}>
-            {notesMode ? 'notes ON' : 'notes OFF'}
-          </button>
-            <span>mistakes: {mistakes}</span>
-            <span>hints: {hintsUsed}</span>
-          </div>
         </div>
-      
-    )}
+      )}
+
+      <div className="stats-bar">
+        <button
+          onClick={() => setNotesMode(!notesMode)}
+          className={notesMode ? 'notes-active' : ''}>
+          {notesMode ? 'notes ON' : 'notes OFF'}
+        </button>
+        <span>mistakes: {mistakes}</span>
+        <span>hints: {hintsUsed}</span>
+      </div>
+   
+
+    <div className="board-wrapper">
+      {board.length > 0 ? (
+        <Board
+          board={board}
+          locked={locked}
+          notes={notes}
+          onCellChange={handleCellChange}
+        />
+      ) : (
+        <p>Loading board...</p>
+      )}
+    </div>
+  </>
+)}
      
     </div>
   );
